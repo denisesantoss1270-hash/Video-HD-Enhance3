@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>Video HD Enhance</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b18;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;padding:25px 0}
+h1{color:#55b8ff;font-size:27px}
+p{color:#aab5cc}
+.card{
+ background:#151d32;padding:20px;
+ border-radius:18px;margin:18px 0;
+}
+button,.upload{
+ display:block;width:100%;padding:15px;
+ border:0;border-radius:12px;
+ background:#1689ed;color:white;
+ font-size:16px;font-weight:bold;
+ text-align:center;margin-top:15px;
+}
+input[type=file]{display:none}
+video{width:100%;border-radius:12px;margin-top:15px}
+input[type=range]{width:100%;margin:20px 0}
+select{
+ width:100%;padding:13px;border-radius:10px;
+ background:#202c45;color:white;border:0;
+}
+.status{color:#55caff;text-align:center}
+footer{text-align:center;color:#77849d;font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>✨ Video HD Enhance</h1>
+<p>Melhore a aparência dos seus vídeos</p>
+</header>
+
+<div class="card">
+<h3>📁 Escolha seu vídeo</h3>
+<label class="upload" for="videoFile">
+Selecionar vídeo
+</label>
+<input type="file" id="videoFile" accept="video/*">
+<video id="video" controls playsinline></video>
+<p id="fileName">Nenhum vídeo selecionado</p>
+</div>
+
+<div class="card">
+<h3>🎬 Qualidade visual</h3>
+<p>Escolha uma configuração:</p>
+<select id="quality">
+<option value="1">HD - 720p</option>
+<option value="1.2">Full HD - 1080p</option>
+<option value="1.5">Ultra HD - 4K</option>
+</select>
+
+<h3>✨ Intensidade da melhoria</h3>
+<input type="range" id="intensity" min="0" max="100" value="50">
+<p id="level">Intensidade: 50%</p>
+<button onclick="improve()">Aplicar melhoria visual</button>
+<p class="status" id="status"></p>
+</div>
+
+<footer>
+Video HD Enhance © 2026
+</footer>
+
+<script>
+const fileInput=document.getElementById('videoFile');
+const video=document.getElementById('video');
+const intensity=document.getElementById('intensity');
+let originalURL=null;
+
+fileInput.onchange=()=>{
+ const file=fileInput.files[0];
+ if(!file)return;
+ if(originalURL)URL.revokeObjectURL(originalURL);
+ originalURL=URL.createObjectURL(file);
+ video.src=originalURL;
+ document.getElementById('fileName').textContent=file.name;
+ document.getElementById('status').textContent='';
+};
+
+intensity.oninput=()=>{
+ document.getElementById('level').textContent=
+ 'Intensidade: '+intensity.value+'%';
+};
+
+function improve(){
+ if(!video.src){
+ alert('Selecione um vídeo primeiro!');
+ return;
+ }
+ const value=Number(intensity.value)/100;
+ video.style.filter=
+ `contrast(${1+value*.3}) brightness(${1+value*.08}) saturate(${1+value*.2})`;
+ document.getElementById('status').textContent=
+ 'Melhoria visual aplicada à prévia!';
+}
+</script>
+
+</body>
+</html>
